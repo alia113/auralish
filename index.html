@@ -653,7 +653,7 @@ body.loaded .hero__shot img{transform:scale(1)}
 /* v5: travelling product — Palmo-style pinned product moment.
    Their page pins a canvas for 620vh and scrubs a pre-rendered turntable of the bottle.
    We have one still, so the same read is built from a sticky pin + scroll-driven transform. */
-.travel-runway{position:relative;height:155svh;background:var(--paper);z-index:1}
+.travel-runway{position:relative;height:200svh;background:var(--paper);z-index:1}
 .travel-pin{position:sticky;top:0;height:100svh;display:grid;place-items:center;
   pointer-events:none;overflow:visible}
 .travel-pin img{width:88%;height:auto;max-height:74svh;object-fit:contain;opacity:1;mix-blend-mode:multiply;
@@ -1037,11 +1037,11 @@ body.locked .travel-pin img{opacity:0!important}
     }
     p = p < 0 ? 0 : (p > 1 ? 1 : p);
     var e = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;
-    var ty = -24 + e*34;          /* -24vh -> +10vh */
+    var ty = -18 + e*26;          /* -18vh -> +8vh */
     var tx = e*13;                /* drift toward the edge */
     var rot = -9 + e*23;          /* gentle turn, tied to scroll */
     var sc = 1 - e*0.24;
-    var op = p < .07 ? p/.07 : (p > .88 ? Math.max(0,(1-p)/.12) : 1);
+    var op = p < .04 ? p/.04 : (p > .92 ? Math.max(0,(1-p)/.08) : 1);
     if(Math.abs(op - tLastOp) > .004){ tImg.style.opacity = op.toFixed(3); tLastOp = op; }
     var tf = 'translate3d(' + tx.toFixed(2) + 'vw,' + ty.toFixed(2) + 'vh,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
     if(tf !== tLastTf){ tImg.style.transform = tf; tLastTf = tf; }
